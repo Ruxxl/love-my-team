@@ -2,44 +2,144 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Как открыть и надеть презерватив</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Вот вам презик</title>
 <style>
-  :root { --bg:#f7f5f2; --card:#fff; --text:#1f2430; --muted:#5d6472; --accent:#d6336c; --radius:16px; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14161b; --card:#1d2027; --text:#eceef2; --muted:#9aa1ae; --accent:#ff6b9a; }
+  :root { --red:#d7141f; --red-dark:#7d0a12; --red-light:#ff4a52; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; margin:0; }
+  body {
+    background: radial-gradient(ellipse at 50% 35%, #2a0508 0%, #0a0102 55%, #000 100%);
+    color:#fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:clamp(.8rem, 3vh, 1.6rem); padding:1rem; overflow-x:hidden; text-align:center;
   }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  header { padding: clamp(2rem, 8vw, 5rem) 1rem 1.5rem; text-align:center; }
-  h1 { font-size: clamp(1.7rem, 5vw, 3rem); margin:0 0 .5rem; }
-  header p { max-width:36rem; margin:0 auto; color:var(--muted); }
-  main { max-width:60rem; margin:0 auto; padding:1rem; }
-  .steps { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); counter-reset:s; padding:0; list-style:none; }
-  .steps li { background:var(--card); border-radius:var(--radius); padding:1.25rem 1.25rem 1.25rem 1.25rem; box-shadow:0 2px 10px rgba(0,0,0,.06); counter-increment:s; }
-  .steps li::before { content:counter(s); display:inline-grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:.5rem; }
-  .steps h2 { font-size:1.1rem; margin:.2rem 0 .4rem; }
-  .steps p { margin:0; color:var(--muted); }
-  .note { margin:1.5rem 0; padding:1rem 1.25rem; border-left:4px solid var(--accent); background:var(--card); border-radius:0 var(--radius) var(--radius) 0; }
-  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:2rem 1rem; }
+
+  /* ---------- сцена ---------- */
+  .scene { position:relative; width:min(72vw, 52vh, 320px); aspect-ratio:1; cursor:pointer; user-select:none; }
+  .scene.done { cursor:default; }
+  .float { position:absolute; inset:0; animation: float 3.2s ease-in-out infinite; }
+  .scene.go .float { animation:none; }
+  @keyframes float { 50% { transform: translateY(-8px) rotate(.6deg); } }
+
+  .glow { position:absolute; inset:-25%; background:radial-gradient(circle, rgba(255,40,50,.35), transparent 62%); opacity:.6; transition:opacity 1s; pointer-events:none; }
+  .scene.s3 .glow, .scene.s4 .glow { opacity:1; }
+
+  /* фольга */
+  .foil {
+    background:
+      radial-gradient(ellipse at 28% 22%, rgba(255,255,255,.38), transparent 45%),
+      radial-gradient(ellipse at 75% 80%, rgba(0,0,0,.35), transparent 55%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 6px, transparent 6px 14px),
+      linear-gradient(160deg, var(--red-light), var(--red) 45%, var(--red-dark));
+  }
+  .tear, .body { position:absolute; left:0; width:100%; }
+  .tear { top:0; height:19%; z-index:4; transform-origin: 0 100%; }
+  .body { top:15%; height:85%; z-index:3; }
+  .body, .tear { filter: drop-shadow(0 12px 22px rgba(0,0,0,.6)); }
+  .shape { position:absolute; inset:0; }
+  .tear .shape { clip-path: polygon(0 0,100% 0,100% 80%, 94% 100%,88% 78%,82% 100%,76% 80%,70% 100%,64% 78%,58% 100%,52% 80%,46% 100%,40% 78%,34% 100%,28% 80%,22% 100%,16% 78%,10% 100%,5% 80%,0 100%); }
+  .body .shape { clip-path: polygon(0 4.7%,5% 0,10% 4.7%,16% 0,22% 4.7%,28% 0,34% 4.7%,40% 0,46% 4.7%,52% 0,58% 4.7%,64% 0,70% 4.7%,76% 0,82% 4.7%,88% 0,94% 4.7%,100% 0,100% 100%,0 100%); }
+  /* рифлёные края упаковки */
+  .crimp { position:absolute; inset:0; pointer-events:none;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) left/7% 100% no-repeat,
+      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) right/7% 100% no-repeat; }
+  .tear .crimp { background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) left/7% 100% no-repeat,
+      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) right/7% 100% no-repeat,
+      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) top/100% 40% no-repeat; }
+  .ring-print { position:absolute; left:50%; top:52%; width:62%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), transparent 50%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+  .label { position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); font-weight:800; letter-spacing:.12em; font-size:clamp(1.2rem, 6vw, 2rem); color:#1a0003; padding:.15em .5em; border:3px solid #1a0003; opacity:.85; }
+
+  /* сам презерватив (свёрнутый) */
+  .condom { position:absolute; left:50%; top:34%; width:46%; aspect-ratio:1; z-index:2; transform:translate(-50%,0); border-radius:50%;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), transparent 22%),
+      radial-gradient(circle, rgba(255,235,220,.55) 0 34%, #f1cdb8 36%, #e2a98f 52%, #b87560 66%, #f7e4d6 69%, #c58d76 72%);
+    box-shadow: 0 10px 28px rgba(0,0,0,.55), 0 0 40px rgba(255,120,110,.25);
+    transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+
+  /* ---------- последовательность ---------- */
+  .scene.s1 .float { animation: shake .5s linear; }
+  @keyframes shake { 20%{transform:translate(-5px,2px) rotate(-2deg)} 40%{transform:translate(5px,-2px) rotate(2deg)} 60%{transform:translate(-4px,1px) rotate(-1.5deg)} 80%{transform:translate(4px,-1px) rotate(1.5deg)} 100%{transform:none} }
+  .scene.s2 .tear { transition: transform .9s cubic-bezier(.3,.1,.6,1), opacity .9s; transform: translate(-30%,-90%) rotate(-38deg); opacity:0; }
+  .scene.s2 .body { transform: translateY(2%); transition: transform .5s; }
+  .scene.s3 .condom { transform: translate(-50%,-80%) scale(1.1); }
+  .scene.s4 .condom { z-index:6; transform: translate(-50%,-62%) scale(1.35) rotate(360deg); transition: transform 1.2s cubic-bezier(.3,.7,.2,1); }
+  .scene.s4 .body { transform: translateY(40%) scale(.92); opacity:0; transition: transform 1s, opacity .8s; }
+
+  /* ---------- письмо ---------- */
+  .hint { font-size:.95rem; color:#ff8a90; letter-spacing:.08em; text-transform:uppercase; min-height:1.4em; animation: pulse 1.6s ease-in-out infinite; }
+  .hint.hide { opacity:0; animation:none; transition:opacity .3s; }
+  @keyframes pulse { 50% { opacity:.45; } }
+
+  .letter { position:relative; width:min(88vw, 380px); background:#fbf3e4; color:#2a1a14; border-radius:6px; padding:1.5rem 1.4rem 1.3rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6); transform: translateY(40px) rotate(-3deg) scale(.9); opacity:0; pointer-events:none;
+    transition: transform .9s cubic-bezier(.2,.9,.25,1.15), opacity .6s;
+    background-image: repeating-linear-gradient(transparent 0 31px, rgba(150,110,80,.18) 31px 32px); }
+  .letter.show { transform: translateY(0) rotate(-1.5deg) scale(1); opacity:1; pointer-events:auto; }
+  .letter h1 { margin:0 0 .3rem; font-family: "Segoe Script","Bradley Hand","Comic Sans MS",cursive; font-size:clamp(1.9rem, 8vw, 2.6rem); color:#a30f19; line-height:1.2; }
+  .letter p { margin:0 0 .9rem; color:#6b5646; }
+  button { font:inherit; background:#a30f19; color:#fff; border:0; border-radius:999px; padding:.55rem 1.3rem; cursor:pointer; }
+  button:active { transform:scale(.96); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float, .hint { animation:none !important; }
+    * { transition-duration:.01s !important; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Как открыть и надеть презерватив</h1>
-  <p>Короткая памятка по безопасности. Читается одинаково удобно на телефоне, планшете и компьютере.</p>
-</header>
-<main>
-  <ol class="steps">
-    <li><h2>Проверьте упаковку</h2><p>Посмотрите срок годности. Упаковка должна быть целой и упругой, с «подушечкой» воздуха внутри.</p></li>
-    <li><h2>Сдвиньте презерватив</h2><p>Отодвиньте его от края, за который будете рвать, чтобы случайно не задеть.</p></li>
-    <li><h2>Разорвите по насечке</h2><p>Только пальцами. Ножницы, зубы и длинные ногти могут повредить латекс.</p></li>
-    <li><h2>Проверьте сторону</h2><p>Рулончик должен быть снаружи, как шапочка. Если развернули не той стороной, возьмите новый.</p></li>
-    <li><h2>Наденьте</h2><p>Сожмите кончик, чтобы не осталось воздуха, и раскатайте до основания.</p></li>
-    <li><h2>После использования</h2><p>Завяжите узлом и выбросите в мусор. В унитаз спускать не нужно.</p></li>
-  </ol>
-  <div class="note"><strong>Важно:</strong> не используйте один презерватив дважды и не применяйте масляные смазки с латексом.</div>
-</main>
-<footer>Информация носит справочный характер.</footer>
+
+<div class="scene" id="scene" role="button" tabindex="0" aria-label="Открыть упаковку">
+  <div class="glow"></div>
+  <div class="float">
+    <div class="condom" id="condom"></div>
+    <div class="body"><div class="shape foil"><div class="crimp"></div><div class="ring-print"></div><div class="label">ПРЕЗИК</div></div></div>
+    <div class="tear"><div class="shape foil"><div class="crimp"></div></div></div>
+  </div>
+</div>
+
+<div class="hint" id="hint">Нажми, чтобы открыть</div>
+
+<article class="letter" id="letter" aria-live="polite">
+  <h1>Вот вам презик</h1>
+  <p>Берегите себя и тех, кто вам дорог ❤</p>
+  <button id="again" type="button">Ещё раз</button>
+</article>
+
+<script>
+(() => {
+  const scene = document.getElementById('scene');
+  const hint = document.getElementById('hint');
+  const letter = document.getElementById('letter');
+  const again = document.getElementById('again');
+  const steps = ['s1','s2','s3','s4'];
+  const times = [0, 550, 1500, 2700];
+  let timers = [], running = false;
+
+  function play() {
+    if (running) return;
+    running = true;
+    scene.classList.add('go');
+    hint.classList.add('hide');
+    steps.forEach((c, i) => timers.push(setTimeout(() => scene.classList.add(c), times[i])));
+    timers.push(setTimeout(() => { letter.classList.add('show'); scene.classList.add('done'); }, 4000));
+  }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    letter.classList.remove('show');
+    scene.classList.remove('go','done', ...steps);
+    hint.classList.remove('hide');
+    running = false;
+  }
+  scene.addEventListener('click', play);
+  scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  again.addEventListener('click', reset);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как открыть и надеть презерватив</title>
+<style>
+  :root { --bg:#f7f5f2; --card:#fff; --text:#1f2430; --muted:#5d6472; --accent:#d6336c; --radius:16px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161b; --card:#1d2027; --text:#eceef2; --muted:#9aa1ae; --accent:#ff6b9a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { padding: clamp(2rem, 8vw, 5rem) 1rem 1.5rem; text-align:center; }
+  h1 { font-size: clamp(1.7rem, 5vw, 3rem); margin:0 0 .5rem; }
+  header p { max-width:36rem; margin:0 auto; color:var(--muted); }
+  main { max-width:60rem; margin:0 auto; padding:1rem; }
+  .steps { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); counter-reset:s; padding:0; list-style:none; }
+  .steps li { background:var(--card); border-radius:var(--radius); padding:1.25rem 1.25rem 1.25rem 1.25rem; box-shadow:0 2px 10px rgba(0,0,0,.06); counter-increment:s; }
+  .steps li::before { content:counter(s); display:inline-grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; margin-bottom:.5rem; }
+  .steps h2 { font-size:1.1rem; margin:.2rem 0 .4rem; }
+  .steps p { margin:0; color:var(--muted); }
+  .note { margin:1.5rem 0; padding:1rem 1.25rem; border-left:4px solid var(--accent); background:var(--card); border-radius:0 var(--radius) var(--radius) 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:2rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Как открыть и надеть презерватив</h1>
+  <p>Короткая памятка по безопасности. Читается одинаково удобно на телефоне, планшете и компьютере.</p>
+</header>
+<main>
+  <ol class="steps">
+    <li><h2>Проверьте упаковку</h2><p>Посмотрите срок годности. Упаковка должна быть целой и упругой, с «подушечкой» воздуха внутри.</p></li>
+    <li><h2>Сдвиньте презерватив</h2><p>Отодвиньте его от края, за который будете рвать, чтобы случайно не задеть.</p></li>
+    <li><h2>Разорвите по насечке</h2><p>Только пальцами. Ножницы, зубы и длинные ногти могут повредить латекс.</p></li>
+    <li><h2>Проверьте сторону</h2><p>Рулончик должен быть снаружи, как шапочка. Если развернули не той стороной, возьмите новый.</p></li>
+    <li><h2>Наденьте</h2><p>Сожмите кончик, чтобы не осталось воздуха, и раскатайте до основания.</p></li>
+    <li><h2>После использования</h2><p>Завяжите узлом и выбросите в мусор. В унитаз спускать не нужно.</p></li>
+  </ol>
+  <div class="note"><strong>Важно:</strong> не используйте один презерватив дважды и не применяйте масляные смазки с латексом.</div>
+</main>
+<footer>Информация носит справочный характер.</footer>
+</body>
+</html>
