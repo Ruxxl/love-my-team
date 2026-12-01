@@ -68,6 +68,16 @@
   button { font:inherit; background:#a30f19; color:#fff; border:0; border-radius:999px; padding:.55rem 1.3rem; cursor:pointer; }
   button:active { transform:scale(.96); }
 
+  .modal { position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:1rem; background:rgba(0,0,0,.78); backdrop-filter: blur(6px); transition:opacity .4s, visibility .4s; }
+  .modal.hide { opacity:0; visibility:hidden; }
+  .modal .box { width:min(92vw, 360px); background:#1b1209; border:1px solid #5b3d1a; border-radius:18px; padding:1.6rem 1.4rem; text-align:center; box-shadow:0 25px 60px rgba(0,0,0,.7); animation: pop .5s cubic-bezier(.2,.9,.25,1.2); }
+  @keyframes pop { from { transform:scale(.85); opacity:0; } }
+  .modal .icon { font-size:2.6rem; }
+  .modal h2 { margin:.3rem 0 .4rem; font-size:1.3rem; }
+  .modal p { margin:0 0 1.2rem; color:#c9b79f; }
+  .modal .main { display:block; width:100%; padding:.8rem 1rem; font-weight:700; background:#d7141f; }
+  .modal .skip { display:block; margin:.7rem auto 0; background:none; color:#9a8670; font-size:.85rem; text-decoration:underline; padding:.2rem; }
+
   @media (prefers-reduced-motion: reduce) {
     .float, .hint { animation:none !important; }
     * { transition-duration:.01s !important; }
@@ -76,7 +86,19 @@
 </head>
 <body>
 
-<div class="scene" id="scene" role="button" tabindex="0" aria-label="Открыть упаковку">
+<audio id="song" src="song.mp3" preload="auto" loop></audio>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <div class="icon">🔊</div>
+    <h2 id="mt">Включить звук?</h2>
+    <p>Для полного эффекта на сайте играет музыка.</p>
+    <button class="main" id="soundOn" type="button">Включить звук</button>
+    <button class="skip" id="soundOff" type="button">Без звука</button>
+  </div>
+</div>
+
+<div class="scene"id="scene" role="button" tabindex="0" aria-label="Открыть упаковку">
   <div class="glow"></div>
   <div class="float">
     <div class="condom" id="condom"></div>
@@ -120,6 +142,14 @@
     hint.classList.remove('hide');
     running = false;
   }
+  const modal = document.getElementById('modal');
+  const song = document.getElementById('song');
+  document.getElementById('soundOn').addEventListener('click', () => {
+    song.currentTime = 0;
+    song.play().catch(() => {});
+    modal.classList.add('hide');
+  });
+  document.getElementById('soundOff').addEventListener('click', () => modal.classList.add('hide'));
   scene.addEventListener('click', play);
   scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
   again.addEventListener('click', reset);
