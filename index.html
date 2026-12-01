@@ -10,49 +10,31 @@
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; margin:0; }
   body {
-    background: radial-gradient(ellipse at 50% 35%, #2a0508 0%, #0a0102 55%, #000 100%);
+    background: radial-gradient(ellipse at 50% 35%, #2b1a06 0%, #0a0102 55%, #000 100%);
     color:#fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:clamp(.8rem, 3vh, 1.6rem); padding:1rem; overflow-x:hidden; text-align:center;
   }
 
   /* ---------- сцена ---------- */
-  .scene { position:relative; width:min(72vw, 52vh, 320px); aspect-ratio:1; cursor:pointer; user-select:none; }
+  .scene { position:relative; width:min(72vw, 52vh, 320px); aspect-ratio:900/876; cursor:pointer; user-select:none; }
   .scene.done { cursor:default; }
   .float { position:absolute; inset:0; animation: float 3.2s ease-in-out infinite; }
   .scene.go .float { animation:none; }
   @keyframes float { 50% { transform: translateY(-8px) rotate(.6deg); } }
 
-  .glow { position:absolute; inset:-25%; background:radial-gradient(circle, rgba(255,40,50,.35), transparent 62%); opacity:.6; transition:opacity 1s; pointer-events:none; }
+  .glow { position:absolute; inset:-25%; background:radial-gradient(circle, rgba(255,190,70,.32), transparent 62%); opacity:.6; transition:opacity 1s; pointer-events:none; }
   .scene.s3 .glow, .scene.s4 .glow { opacity:1; }
 
-  /* фольга */
-  .foil {
-    background:
-      radial-gradient(ellipse at 28% 22%, rgba(255,255,255,.38), transparent 45%),
-      radial-gradient(ellipse at 75% 80%, rgba(0,0,0,.35), transparent 55%),
-      repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 6px, transparent 6px 14px),
-      linear-gradient(160deg, var(--red-light), var(--red) 45%, var(--red-dark));
-  }
-  .tear, .body { position:absolute; left:0; width:100%; }
-  .tear { top:0; height:19%; z-index:4; transform-origin: 0 100%; }
-  .body { top:15%; height:85%; z-index:3; }
-  .body, .tear { filter: drop-shadow(0 12px 22px rgba(0,0,0,.6)); }
-  .shape { position:absolute; inset:0; }
-  .tear .shape { clip-path: polygon(0 0,100% 0,100% 80%, 94% 100%,88% 78%,82% 100%,76% 80%,70% 100%,64% 78%,58% 100%,52% 80%,46% 100%,40% 78%,34% 100%,28% 80%,22% 100%,16% 78%,10% 100%,5% 80%,0 100%); }
-  .body .shape { clip-path: polygon(0 4.7%,5% 0,10% 4.7%,16% 0,22% 4.7%,28% 0,34% 4.7%,40% 0,46% 4.7%,52% 0,58% 4.7%,64% 0,70% 4.7%,76% 0,82% 4.7%,88% 0,94% 4.7%,100% 0,100% 100%,0 100%); }
-  /* рифлёные края упаковки */
-  .crimp { position:absolute; inset:0; pointer-events:none;
-    background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) left/7% 100% no-repeat,
-      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) right/7% 100% no-repeat; }
-  .tear .crimp { background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) left/7% 100% no-repeat,
-      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) right/7% 100% no-repeat,
-      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.18) 2px 4px) top/100% 40% no-repeat; }
-  .ring-print { position:absolute; left:50%; top:52%; width:62%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
-    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.28), transparent 50%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
-  .label { position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); font-weight:800; letter-spacing:.12em; font-size:clamp(1.2rem, 6vw, 2rem); color:#1a0003; padding:.15em .5em; border:3px solid #1a0003; opacity:.85; }
+  /* настоящее фото упаковки: верхняя полоска отрывается, остальное остаётся */
+  .tear, .body { position:absolute; inset:0; filter: drop-shadow(0 14px 24px rgba(0,0,0,.65)); }
+  .tear { z-index:4; transform-origin: 0 17%; }
+  .body { z-index:3; }
+  .shape { position:absolute; inset:0; background:url(pack.webp) center/100% 100% no-repeat; }
+  .tear .shape { clip-path: polygon(0 0,100% 0,100% 15%,95% 19.5%,90% 15%,85% 19.5%,80% 15%,75% 19.5%,70% 15%,65% 19.5%,60% 15%,55% 19.5%,50% 15%,45% 19.5%,40% 15%,35% 19.5%,30% 15%,25% 19.5%,20% 15%,15% 19.5%,10% 15%,5% 19.5%,0 15%); }
+  .body .shape { clip-path: polygon(0 15%,5% 19.5%,10% 15%,15% 19.5%,20% 15%,25% 19.5%,30% 15%,35% 19.5%,40% 15%,45% 19.5%,50% 15%,55% 19.5%,60% 15%,65% 19.5%,70% 15%,75% 19.5%,80% 15%,85% 19.5%,90% 15%,95% 19.5%,100% 15%,100% 100%,0 100%); }
+  .credit { position:fixed; left:0; right:0; bottom:.6rem; font-size:.7rem; color:#8a6f55; text-align:center; }
+  .credit a { color:inherit; }
 
   /* сам презерватив (свёрнутый) */
   .condom { position:absolute; left:50%; top:34%; width:46%; aspect-ratio:1; z-index:2; transform:translate(-50%,0); border-radius:50%;
@@ -66,7 +48,7 @@
   .scene.s1 .float { animation: shake .5s linear; }
   @keyframes shake { 20%{transform:translate(-5px,2px) rotate(-2deg)} 40%{transform:translate(5px,-2px) rotate(2deg)} 60%{transform:translate(-4px,1px) rotate(-1.5deg)} 80%{transform:translate(4px,-1px) rotate(1.5deg)} 100%{transform:none} }
   .scene.s2 .tear { transition: transform .9s cubic-bezier(.3,.1,.6,1), opacity .9s; transform: translate(-30%,-90%) rotate(-38deg); opacity:0; }
-  .scene.s2 .body { transform: translateY(2%); transition: transform .5s; }
+  .scene.s2 .body { transform: translateY(1.5%); transition: transform .5s; }
   .scene.s3 .condom { transform: translate(-50%,-80%) scale(1.1); }
   .scene.s4 .condom { z-index:6; transform: translate(-50%,-62%) scale(1.35) rotate(360deg); transition: transform 1.2s cubic-bezier(.3,.7,.2,1); }
   .scene.s4 .body { transform: translateY(40%) scale(.92); opacity:0; transition: transform 1s, opacity .8s; }
@@ -98,8 +80,8 @@
   <div class="glow"></div>
   <div class="float">
     <div class="condom" id="condom"></div>
-    <div class="body"><div class="shape foil"><div class="crimp"></div><div class="ring-print"></div><div class="label">ПРЕЗИК</div></div></div>
-    <div class="tear"><div class="shape foil"><div class="crimp"></div></div></div>
+    <div class="body"><div class="shape"></div></div>
+    <div class="tear"><div class="shape"></div></div>
   </div>
 </div>
 
@@ -110,6 +92,8 @@
   <p>Берегите себя и тех, кто вам дорог ❤</p>
   <button id="again" type="button">Ещё раз</button>
 </article>
+
+<p class="credit">Фото упаковки: <a href="https://commons.wikimedia.org/wiki/File:Kondomverpackung_20240113_HOF04711_RAW-Export.png" target="_blank" rel="noopener">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons</p>
 
 <script>
 (() => {
